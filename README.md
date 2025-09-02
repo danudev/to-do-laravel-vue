@@ -1,60 +1,262 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📝 Todo Laravel Vue Application
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel">
+  <img src="https://img.shields.io/badge/Vue.js-35495E?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D" alt="Vue.js">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
 </p>
 
-## About Laravel
+<p align="center">
+  A modern, full-stack todo application built with Laravel backend API and Vue.js frontend with authentication and real-time features.
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- 🔐 **User Authentication** - Register, login, logout with Laravel Sanctum
+- 📝 **Todo Management** - Create, read, update, delete todos
+- 🖼️ **Image Support** - Upload and display images for todos
+- ✅ **Task Status** - Mark todos as completed or incomplete
+- 🔒 **User Authorization** - Users can only access their own todos
+- 📱 **Responsive Design** - Mobile-friendly interface with Tailwind CSS
+- ⚡ **Real-time Updates** - Seamless user experience with Vue.js
+- 🛡️ **Security** - Input validation, XSS protection, and secure API endpoints
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🚀 Tech Stack
 
-## Learning Laravel
+### Backend
+- **Laravel 12.0** - PHP web framework
+- **Laravel Sanctum** - API authentication
+- **SQLite** - Database (easily configurable to other databases)
+- **PHP 8.2+** - Programming language
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Frontend
+- **Vue.js 3.5** - Progressive JavaScript framework
+- **Tailwind CSS 4.0** - Utility-first CSS framework
+- **Vite 7.0** - Fast build tool and dev server
+- **Axios** - HTTP client for API communication
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 📋 Prerequisites
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.2 or higher
+- Composer
+- Node.js & npm
+- SQLite (or your preferred database)
 
-## Laravel Sponsors
+## 🛠️ Installation
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 1. Clone the Repository
+```bash
+git clone https://github.com/danudev/to-do-laravel-vue.git
+cd to-do-laravel-vue
+```
 
-### Premium Partners
+### 2. Backend Setup
+```bash
+# Install PHP dependencies
+composer install
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# Create environment file
+cp .env.example .env
 
-## Contributing
+# Generate application key
+php artisan key:generate
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Create SQLite database
+touch database/database.sqlite
 
-## Code of Conduct
+# Run migrations
+php artisan migrate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 3. Frontend Setup
+```bash
+# Install JavaScript dependencies
+npm install
+```
 
-## Security Vulnerabilities
+## 🏃‍♂️ Running the Application
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Development Mode (Recommended)
+Run both backend and frontend concurrently:
+```bash
+composer run dev
+```
+
+This command starts:
+- Laravel development server (http://localhost:8000)
+- Queue worker for background jobs
+- Log monitoring with Pail
+- Vite development server for hot module replacement
+
+### Manual Setup
+If you prefer to run services separately:
+
+**Backend:**
+```bash
+php artisan serve
+```
+
+**Frontend:**
+```bash
+npm run dev
+```
+
+## 📚 API Documentation
+
+### Authentication Endpoints
+```
+POST /api/register     - Register a new user
+POST /api/login        - Login user
+POST /api/logout       - Logout user (requires auth)
+GET  /api/user         - Get authenticated user data (requires auth)
+```
+
+### Todo Endpoints
+```
+GET    /api/todos        - Get user's todos (requires auth)
+POST   /api/todos        - Create new todo (requires auth)
+GET    /api/todos/{id}   - Get specific todo (requires auth)
+PUT    /api/todos/{id}   - Update todo (requires auth)
+DELETE /api/todos/{id}   - Delete todo (requires auth)
+```
+
+### Request/Response Examples
+
+**Create Todo:**
+```json
+POST /api/todos
+{
+  "title": "Learn Vue.js",
+  "description": "Complete the Vue.js tutorial",
+  "image": "file_upload_optional"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "title": "Learn Vue.js",
+    "description": "Complete the Vue.js tutorial",
+    "completed": false,
+    "image_path": "/storage/todos/image.jpg",
+    "created_at": "2025-09-02T10:00:00Z"
+  }
+}
+```
+
+## 🗄️ Database Schema
+
+### Users Table
+- `id` - Primary key
+- `name` - User's full name
+- `email` - Email address (unique)
+- `password` - Hashed password
+- `email_verified_at` - Email verification timestamp
+- `created_at`, `updated_at` - Timestamps
+
+### Todos Table
+- `id` - Primary key
+- `title` - Todo title
+- `description` - Todo description (optional)
+- `image_path` - Path to uploaded image (optional)
+- `completed` - Boolean status
+- `user_id` - Foreign key reference to users
+- `created_at`, `updated_at` - Timestamps
+
+## 🧪 Testing
+
+Run the test suite:
+```bash
+# Run all tests
+php artisan test
+
+# Or using the composer script
+composer run test
+```
+
+## 🚀 Production Deployment
+
+### 1. Build Frontend Assets
+```bash
+npm run build
+```
+
+### 2. Optimize Laravel
+```bash
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
+### 3. Environment Configuration
+Update your `.env` file with production settings:
+- Set `APP_ENV=production`
+- Configure database connection
+- Set proper `APP_URL`
+- Configure file storage settings
+
+## 📁 Project Structure
+
+```
+├── app/
+│   ├── Http/Controllers/    # API Controllers
+│   ├── Models/             # Eloquent Models
+│   ├── Policies/           # Authorization Policies
+│   └── Http/Requests/      # Form Requests & Validation
+├── resources/
+│   ├── js/
+│   │   ├── components/     # Vue Components
+│   │   └── App.vue        # Main Vue App
+│   └── css/               # Tailwind CSS
+├── routes/
+│   ├── api.php            # API Routes
+│   └── web.php            # Web Routes
+├── database/
+│   └── migrations/        # Database Migrations
+└── public/                # Public Assets
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 Additional Documentation
+
+- [DOCUMENTATION.md](DOCUMENTATION.md) - Comprehensive technical documentation
+- [PROJECT_PLANNING_TEMPLATE.md](PROJECT_PLANNING_TEMPLATE.md) - Complete project planning template
+- [SOLO_DEV_PLANNING.md](SOLO_DEV_PLANNING.md) - Simplified planning guide for solo developers
+
+## 🐛 Issues & Support
+
+If you encounter any issues or have questions:
+1. Check the [Issues](https://github.com/danudev/to-do-laravel-vue/issues) section
+2. Create a new issue with detailed information
+3. Include steps to reproduce the problem
+
+## 🌟 Features Roadmap
+
+- [ ] Todo categories/tags
+- [ ] Due dates and reminders
+- [ ] File attachments
+- [ ] Search and filtering
+- [ ] Pagination for large todo lists
+- [ ] Real-time collaboration
+- [ ] Email notifications
+- [ ] Mobile app (React Native/Flutter)
+
+## 👨‍💻 Developer
+
+**Anggi Danu Saputra**  
+- GitHub: [@danudev](https://github.com/danudev)
+- Email: danusaputra068@gmail.com
 
 ## License
 
